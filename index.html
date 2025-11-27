@@ -1,0 +1,126 @@
+<html>
+    <head>
+        <title>Typing Test</title>
+    </head>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+            box-sizing:border-box;
+        }
+        body{
+            background-color: rgb(205, 167, 241)
+        }
+        .main-body{
+            width:100%;
+            height:100%;
+        }
+        h2{
+            text-align:center;
+            margin-top:10%;
+            margin-bottom:5%;
+            font-size:50px;
+            font-weight: bold;
+            font-family:cursive;
+            color:rgb(123, 158, 189);
+            text-transform: capitalize;
+        }
+        .typing_sector{
+            display:flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 5px 5px 50px rgb(110, 114, 114);
+        }
+        #btn{
+            border-radius:5px;
+            background-color:rgb(143, 143, 231);
+            width:50px;
+            border:1px solid rgb(186, 179, 179);
+            cursor: pointer;
+        }
+        #textarea{
+            border:1px solid rgb(153, 149, 149);
+            border-radius: 5px;
+        }
+        #showSentence{
+            letter-spacing: 4px;
+            font-size: 20px;
+            text-align:center;
+            margin:2rem;
+        }
+        #score{
+            text-align:center;
+            margin-top:2%;
+            color:rgb(248, 248, 248);
+            font-size: 20px;
+        }
+    </style>
+    <body>
+        <section class="main-body">
+            <h2>Typing Speed test</h2>
+            <p id="showSentence"></p>
+            <div class="typing_sector">
+                <label for="textarea"></label>
+                <textarea name="textarea" id="textarea" cols="64" rows="16" disabled></textarea>
+                <br>
+                <button id="btn">start</button>
+            </div>
+            <p id="score"></p>
+        </section>
+        <script>
+            // formule=(actual words / total time taken)*60;
+            const typing_ground = document.querySelector('#textarea');
+            const btn = document.querySelector('#btn');
+            const score = document.querySelector('#score');
+            const show_sentences = document.querySelector('#showSentence');
+            let startTime,endTime,TotalTimeTaken;
+            const sentences = ['The quick brown fox jumps over the lazy dog 1',
+            'The quick brown fox jumps over the lazy dog 1',
+            'The quick brown fox jumps over the lazy dog 1']
+            const endTyping =() =>{
+                btn.innerText = "start";
+                let date = new Date();
+                endTime = date.getTime();
+                totalTimeTaken = (endTime - startTime)/1000;
+                // console.log(totalTimeTaken);
+                calcTypingSpeed(totalTimeTaken);
+                show_sentences.innerHTML = "";
+                typing_ground.value = "";
+            }
+            const calcTypingSpeed = (timeTaken) =>{
+                let totalWords = typing_ground.value;
+                let actualWords = totalWords === ''? 0 : totalWords.split(" ").length; 
+                // here split is used to remove space between words.
+                 if (actualWords !== 0){
+                    let typing_speed = (actualWords / timeTaken)*60;
+                    typing_speed = Math.round(typing_speed);
+                    score.innerHTML = `Your typing speed is ${typing_speed} words per minutes & you wrote ${actualWords}`
+                 }
+                 else{
+                    score.innerHTML = `Your typing speed is 0 words per minutes & time taken ${timeTaken} sec`
+                 }
+            }
+            const startTyping = () => {
+                let randomNumber = Math.floor(Math.random()*sentences.length);
+                show_sentences.innerHTML = sentences[randomNumber];
+                let date = new Date();
+                startTime = date.getTime(); 
+                // here Date is a library and getTime is a function in it and here we call function getTime then we get time during start 
+                btn.innerText = "Done";
+            }
+            btn.addEventListener('click', () => {
+                switch(btn.innerText.toLowerCase()){
+                    case "start":
+                        typing_ground.removeAttribute('disabled');
+                        startTyping();
+                        break;
+                    case "done":
+                        typing_ground.setAttribute('disabled','true');
+                        endTyping();
+                        break;    
+                }
+            });
+        </script>
+    </body>
+</html>
